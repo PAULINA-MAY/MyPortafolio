@@ -21,7 +21,7 @@ const es = {
   about: {
     title: 'Sobre mí',
     summary1:
-      'Full Stack Developer con experiencia construyendo aplicaciones web, desarrollando APIs REST, diseñando y administrando bases de datos relacionales e implementando soluciones de frontend y backend.',
+      'Full Stack Developer con 2 años de experiencia construyendo aplicaciones web, desarrollando APIs REST, diseñando y administrando bases de datos relacionales e implementando soluciones de frontend y backend.',
     summary2:
       'He trabajado con React, Angular, NestJS, Node.js, TypeScript, JavaScript, SQL Server y Prisma. Disfruto desarrollar aplicaciones funcionales, intuitivas y escalables, con código limpio y enfocadas en mejorar la experiencia de usuario y los procesos de negocio.',
     summary3:
@@ -193,7 +193,7 @@ const en: Translations = {
   about: {
     title: 'About me',
     summary1:
-      'Full Stack Developer with experience building web applications, developing REST APIs, designing and managing relational databases, and implementing frontend and backend solutions.',
+      'Full Stack Developer with 2 years of experience building web applications, developing REST APIs, designing and managing relational databases, and implementing frontend and backend solutions.',
     summary2:
       'I have worked with React, Angular, NestJS, Node.js, TypeScript, JavaScript, SQL Server and Prisma. I enjoy developing functional, intuitive and scalable applications, focusing on clean code, problem-solving and solutions that improve user experience and business processes.',
     summary3:

@@ -22,7 +22,7 @@ export default function App() {
         <Services />
         <Contact />
       </main>
-      <footer className="bg-navy px-4 py-6 text-center text-sm text-white/70">
+      <footer className="border-t border-white/10 bg-quinary px-4 py-6 text-center text-sm text-white/70">
         © {new Date().getFullYear()} {profile.name}. {t.footer.rights}
       </footer>
     </>

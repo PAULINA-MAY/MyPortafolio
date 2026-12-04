@@ -10,7 +10,7 @@ type Errors = Partial<Record<'name' | 'email' | 'message', 'required' | 'invalid
 const formspreeId = import.meta.env.VITE_FORMSPREE_ID as string | undefined
 
 const fieldClass =
-  'mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-2 focus:border-coral focus:outline-2 focus:outline-coral'
+  'mt-1 w-full rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-white backdrop-blur focus:border-accent-light focus:outline-2 focus:outline-accent-light'
 
 export function Contact() {
   const { t } = useLanguage()
@@ -64,7 +64,7 @@ export function Contact() {
 
   const field = (id: 'name' | 'email' | 'message', label: string, type = 'text') => (
     <div>
-      <label htmlFor={id} className="text-sm font-semibold text-navy">
+      <label htmlFor={id} className="text-sm font-semibold text-white">
         {label}
       </label>
       {id === 'message' ? (
@@ -88,7 +88,7 @@ export function Contact() {
         />
       )}
       {errors[id] && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-coral">
+        <p id={`${id}-error`} className="mt-1 text-sm text-accent-light">
           {t.contact[errors[id]]}
         </p>
       )}
@@ -96,24 +96,24 @@ export function Contact() {
   )
 
   return (
-    <Section id="contact" title={t.contact.title}>
+    <Section id="contact" title={t.contact.title} flip>
       <div className="grid gap-12 lg:grid-cols-2">
         <div>
           <p className="text-lg">{t.contact.intro}</p>
           <ul className="mt-6 space-y-4">
             <li>
-              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-3 hover:text-coral">
-                <Icon name="mail" className="h-6 w-6 text-coral" /> {profile.email}
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-3 hover:text-accent-light">
+                <Icon name="mail" className="h-6 w-6 text-accent-light" /> {profile.email}
               </a>
             </li>
             <li>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 hover:text-coral">
-                <Icon name="github" className="h-6 w-6 text-coral" /> GitHub
+              <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 hover:text-accent-light">
+                <Icon name="github" className="h-6 w-6 text-accent-light" /> GitHub
               </a>
             </li>
             <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 hover:text-coral">
-                <Icon name="linkedin" className="h-6 w-6 text-coral" /> LinkedIn
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 hover:text-accent-light">
+                <Icon name="linkedin" className="h-6 w-6 text-accent-light" /> LinkedIn
               </a>
             </li>
           </ul>
@@ -126,11 +126,11 @@ export function Contact() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="rounded-full bg-coral px-8 py-3 font-semibold text-white transition hover:bg-orange disabled:opacity-60"
+            className="rounded-full bg-accent-light px-8 py-3 font-semibold text-primary transition hover:bg-accent-2-light disabled:opacity-60"
           >
             {status === 'sending' ? t.contact.sending : t.contact.send}
           </button>
-          <p role="status" aria-live="polite" className={status === 'success' ? 'text-green-700' : 'text-coral'}>
+          <p role="status" aria-live="polite" className={status === 'success' ? 'text-green-300' : 'text-accent-light'}>
             {statusText}
           </p>
         </form>

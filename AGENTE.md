@@ -216,10 +216,15 @@ Use the existing project dependencies whenever possible. Avoid unnecessary packa
 
 ### Color Palette
 
-- Primary Coral: `#EA5455`
-- Secondary Orange: `#F07B3F`
-- Dark Blue: `#2D4059`
-- Navy Blue: `#002B5B`
+Color Palette Theme 2 (see `AGENTE.Patletcolors.md`):
+
+- Primary: `#10223D`
+- Secondary: `#2B1F4A`
+- Tertiary: `#4A264C`
+- Quaternary: `#673245`
+- Quinary: `#784C34`
+
+Light tints derived for accents on dark backgrounds: `accent-light` `#F0C4D3`, `accent-2-light` `#F3CDB0`.
 
 ### Typography
 

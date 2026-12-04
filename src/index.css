@@ -1,10 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-coral: #ea5455;
-  --color-orange: #f07b3f;
-  --color-dark-blue: #2d4059;
-  --color-navy: #002b5b;
+  /* Theme 2 (AGENTE.Patletcolors.md) */
+  --color-primary: #10223d;
+  --color-secondary: #2b1f4a;
+  --color-tertiary: #4a264c;
+  --color-quaternary: #673245;
+  --color-quinary: #784c34;
+  /* tintes claros derivados (rosa y durazno) para acentos sobre fondos oscuros */
+  --color-accent-light: #f0c4d3;
+  --color-accent-2-light: #f3cdb0;
   --font-heading: "Roboto", system-ui, sans-serif;
   --font-body: "Open Sans", system-ui, sans-serif;
 }
@@ -15,7 +20,7 @@ html {
 }
 
 body {
-  @apply bg-white font-body text-dark-blue antialiased;
+  @apply bg-primary font-body text-white antialiased;
 }
 
 h1, h2, h3, h4 {
@@ -36,4 +41,63 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Hero futurista */
+@keyframes fx-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(12vw, 14vh) scale(1.2); }
+}
+@keyframes fx-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-14vw, -12vh) scale(0.9); }
+}
+@keyframes fx-grid-pan {
+  to { background-position: 0 48px, 0 48px; }
+}
+@keyframes fx-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+@keyframes hero-caret {
+  50% { opacity: 0; }
+}
+@keyframes hero-fade-in {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.fx-orb { will-change: transform; }
+.fx-orb-a { animation: fx-drift-a 18s ease-in-out infinite; }
+.fx-orb-b { animation: fx-drift-b 22s ease-in-out infinite; }
+.fx-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+  animation: fx-grid-pan 4s linear infinite;
+}
+.fx-scan {
+  background: linear-gradient(to bottom, transparent 0, rgb(240 196 211 / 0.12) 4rem, transparent 8rem);
+  animation: fx-scan 9s linear infinite;
+}
+.fx-root[data-paused="true"] * { animation-play-state: paused; }
+.hero-caret { animation: hero-caret 1s steps(1) infinite; }
+.hero-fade { animation: hero-fade-in 0.8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-orb-a, .fx-orb-b, .fx-grid, .fx-scan, .hero-caret, .hero-fade { animation: none; }
+}
+
+/* Navbar: píldora deslizante y barra de progreso (--pill-x/--pill-w/--page los escribe el JS) */
+.nav-pill {
+  width: var(--pill-w, 0px);
+  transform: translate(var(--pill-x, 0px), -50%);
+  transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.4s ease;
+}
+.nav-progress { transform: scaleX(var(--page, 0)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill { transition: none; }
 }
