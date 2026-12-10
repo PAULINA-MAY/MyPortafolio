@@ -72,6 +72,10 @@ const es = {
     code: 'Código',
     demo: 'Demo',
     preview: 'Vista previa',
+    visibility: {
+      public: 'Público',
+      private: 'Privado',
+    },
     items: {
       recipes: {
         title: 'Plataforma de gestión de recetas',
@@ -244,6 +248,10 @@ const en: Translations = {
     code: 'Code',
     demo: 'Demo',
     preview: 'Preview',
+    visibility: {
+      public: 'Public',
+      private: 'Private',
+    },
     items: {
       recipes: {
         title: 'Recipe management platform',

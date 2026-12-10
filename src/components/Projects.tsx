@@ -16,24 +16,40 @@ export function Projects() {
               key={project.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-accent-light/40 hover:bg-white/10"
             >
-              {project.image ? (
-                <img
-                  src={project.image}
-                  alt={`${t.projects.preview}: ${copy.title}`}
-                  loading="lazy"
-                  width={640}
-                  height={360}
-                  className="aspect-video w-full object-cover"
-                />
-              ) : (
-                <div
-                  role="img"
-                  aria-label={`${t.projects.preview}: ${copy.title}`}
-                  className="flex aspect-video items-center justify-center bg-gradient-to-br from-secondary to-tertiary text-white/60"
+              <div className="relative">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${t.projects.preview}: ${copy.title}`}
+                    loading="lazy"
+                    width={640}
+                    height={360}
+                    className="aspect-video w-full object-cover"
+                  />
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={`${t.projects.preview}: ${copy.title}`}
+                    className="flex aspect-video items-center justify-center bg-gradient-to-br from-secondary to-tertiary text-white/60"
+                  >
+                    <Icon name="fullstack" className="h-12 w-12 transition group-hover:scale-110 group-hover:text-accent-2-light" />
+                  </div>
+                )}
+
+                <span
+                  className={`absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold shadow-sm backdrop-blur-md ${
+                    project.visibility === 'private'
+                      ? 'border-accent-2-light/50 bg-primary/80 text-accent-2-light'
+                      : 'border-accent-light/50 bg-primary/80 text-accent-light'
+                  }`}
                 >
-                  <Icon name="fullstack" className="h-12 w-12 transition group-hover:scale-110 group-hover:text-accent-2-light" />
-                </div>
-              )}
+                  <Icon
+                    name={project.visibility === 'private' ? 'lock' : 'globe'}
+                    className="h-4 w-4"
+                  />
+                  {t.projects.visibility[project.visibility]}
+                </span>
+              </div>
 
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-bold text-white">{copy.title}</h3>
